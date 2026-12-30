@@ -4,7 +4,7 @@ on:
     tags:
       - v*
 env:
-  CYCLONEDX_NPM_VERSION: '^2.0.0||^3.0.0||^4.0.0'   # keep in sync with package.json
+  CYCLONEDX_NPM_VERSION: '^7.0.0'   # keep in sync with package.json
   NPM_VERSION: 11.19.1
   TYPESCRIPT_VERSION: '^6.0.3'                      # keep in sync with package.json
 jobs:
@@ -91,7 +91,7 @@ jobs:
       - name: "Set labels for ${{ github.ref }}"
         run: |
           echo "VCS_REF=`git rev-parse --short HEAD`" >> $GITHUB_ENV
-          echo "BUILD_DATE=`date -u +”%Y-%m-%dT%H:%M:%SZ”`" >> $GITHUB_ENV
+          echo "BUILD_DATE=`date -u +%Y-%m-%dT%H:%M:%SZ`" >> $GITHUB_ENV
       - name: "Build and push for AMD64 and ARM64 processors"
         uses: docker/build-push-action@48aba3b46d1b1fec4febb7c5d0c644b249a11355 #v6.1.0
         with:

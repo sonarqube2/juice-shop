@@ -21,7 +21,7 @@ env:
   NODE_DEFAULT_VERSION: 24
   NPM_VERSION: 11.19.1
   NODE_OPTIONS: "--max_old_space_size=4096"
-  CYCLONEDX_NPM_VERSION: '^2.0.0||^3.0.0||^4.0.0'   # keep in sync with package.json
+  CYCLONEDX_NPM_VERSION: '^7.0.0'   # keep in sync with package.json
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -327,7 +327,7 @@ jobs:
           echo "DOCKER_TAG=snapshot" >> $GITHUB_ENV
           fi
           echo "VCS_REF=`git rev-parse --short HEAD`" >> $GITHUB_ENV
-          echo "BUILD_DATE=`date -u +”%Y-%m-%dT%H:%M:%SZ”`" >> $GITHUB_ENV
+          echo "BUILD_DATE=`date -u +%Y-%m-%dT%H:%M:%SZ`" >> $GITHUB_ENV
       - name: "Build and push for AMD64 and ARM64 processors"
         uses: docker/build-push-action@48aba3b46d1b1fec4febb7c5d0c644b249a11355 #v6.1.0
         with:
